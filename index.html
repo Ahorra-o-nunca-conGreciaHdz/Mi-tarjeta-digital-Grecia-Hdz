@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>MetLife | Grecia A. Hernández Reveles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#003087;--blue:#0057b8;--accent:#00aeef;
+      --green:#78be20;--white:#fff;--light:#f0f5ff;--text:#1a2340;--muted:#6b7a9a;
+    }
+    body{
+      font-family:'Montserrat',sans-serif;
+      background:linear-gradient(160deg,#d6e8f8 0%,#eef4ff 50%,#d0e4f5 100%);
+      min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 14px;
+    }
+    .card{
+      background:var(--white);border-radius:24px;width:100%;max-width:390px;
+      overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,48,135,0.18),0 4px 16px rgba(0,48,135,0.08);
+      animation:rise .65s cubic-bezier(.22,.68,0,1.15) forwards;
+      opacity:0;transform:translateY(28px);
+    }
+    @keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+    /* HEADER */
+    .header{
+      background:linear-gradient(145deg,#002574 0%,var(--navy) 40%,var(--blue) 100%);
+      padding:24px 24px 0;position:relative;overflow:hidden;
+    }
+    .header::before{
+      content:'';position:absolute;width:260px;height:260px;border-radius:50%;
+      border:44px solid rgba(255,255,255,0.055);top:-90px;right:-70px;pointer-events:none;
+    }
+    .header::after{
+      content:'';position:absolute;width:140px;height:140px;border-radius:50%;
+      background:radial-gradient(circle,rgba(0,174,239,.18) 0%,transparent 70%);
+      bottom:16px;left:-20px;pointer-events:none;
+    }
+    .brand-row{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:22px;position:relative;z-index:1;
+    }
+    .ml-logo svg{height:28px;width:auto}
+    .certified{
+      background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+      border-radius:20px;padding:4px 10px;font-size:10px;font-weight:600;
+      color:rgba(255,255,255,0.85);letter-spacing:.4px;
+    }
+    .profile-row{display:flex;align-items:flex-end;gap:16px;position:relative;z-index:1;}
+    .avatar{
+      width:88px;height:88px;border-radius:16px;border:3px solid var(--accent);
+      object-fit:cover;object-position:top center;flex-shrink:0;
+      box-shadow:0 4px 16px rgba(0,0,0,0.3);
+    }
+    .profile-info{flex:1;padding-bottom:4px}
+    .name{font-size:17px;font-weight:800;color:var(--white);line-height:1.2;margin-bottom:5px;}
+    .role{font-size:11px;font-weight:500;color:var(--accent);letter-spacing:.3px;line-height:1.4;}
+    .tagline-strip{
+      background:rgba(255,255,255,0.07);border-top:1px solid rgba(255,255,255,0.1);
+      margin:18px -24px 0;padding:11px 24px;display:flex;align-items:center;gap:8px;
+    }
+    .tagline-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+    .tagline-text{font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);letter-spacing:.3px;font-style:italic}
+
+    /* BODY */
+    .body{padding:24px 22px 20px}
+    .section-label{
+      font-size:9px;font-weight:700;letter-spacing:1.8px;
+      text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+    }
+    .contact-grid{display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
+    .contact-btn{
+      display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:13px;
+      background:var(--light);text-decoration:none;transition:background .18s,transform .15s;
+      border:none;cursor:pointer;width:100%;text-align:left;
+    }
+    .contact-btn:hover{background:#dceaf8;transform:translateX(3px)}
+    .cb-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .cb-icon svg{width:20px;height:20px}
+    .ic-phone{background:var(--navy)}.ic-wa{background:#25d366}
+    .ic-mail{background:var(--blue)}.ic-fb{background:#1877f2}
+    .cb-label{font-size:10px;color:var(--muted);font-weight:500;margin-bottom:1px}
+    .cb-value{font-size:13px;font-weight:600;color:var(--text)}
+    .divider{border:none;border-top:1px solid #e4eaf5;margin:4px 0 20px}
+
+    /* PRODUCTS */
+    .products-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:22px}
+    .prod-card{
+      background:var(--light);border-radius:13px;padding:13px 12px;
+      border:1.5px solid transparent;cursor:pointer;transition:all .2s;
+      display:flex;flex-direction:column;gap:6px;
+    }
+    .prod-card:hover{border-color:var(--accent);background:#e2f0fb;transform:translateY(-2px)}
+    .prod-card:active{transform:scale(.97)}
+    .prod-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .prod-icon svg{width:18px;height:18px}
+    .pi-vida{background:#003087}.pi-ahorro{background:#0057b8}.pi-retiro{background:#006fba}
+    .pi-edu{background:#00aeef}.pi-acc{background:#78be20}.pi-pat{background:#005eb8}
+    .prod-name{font-size:11px;font-weight:700;color:var(--text);line-height:1.25}
+    .prod-desc{font-size:10px;color:var(--muted);line-height:1.4}
+    .prod-tap{font-size:9px;color:var(--accent);font-weight:600;margin-top:2px}
+
+    /* CTA */
+    .cta-row{display:flex;gap:9px}
+    .btn{
+      flex:1;padding:13px 10px;border-radius:12px;border:none;cursor:pointer;
+      font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;
+      display:flex;align-items:center;justify-content:center;gap:6px;
+      transition:opacity .2s,transform .15s;letter-spacing:.3px;
+    }
+    .btn:hover{opacity:.88;transform:translateY(-1px)}
+    .btn-primary{background:var(--navy);color:var(--white)}
+    .btn-wa{background:#25d366;color:var(--white)}
+
+    /* FOOTER */
+    .footer{
+      background:var(--light);border-top:1px solid #dce8f5;
+      padding:14px 22px;display:flex;align-items:center;justify-content:space-between;
+    }
+    .footer-brand{font-size:10px;color:var(--muted);font-weight:500}
+    .footer-brand span{color:var(--navy);font-weight:700}
+    .share-btn{
+      background:transparent;border:1.5px solid var(--navy);border-radius:20px;padding:5px 14px;
+      font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--navy);
+      cursor:pointer;display:flex;align-items:center;gap:5px;transition:background .18s;
+    }
+    .share-btn:hover{background:var(--navy);color:var(--white)}
+
+    /* ── MODAL ── */
+    .overlay{
+      position:fixed;inset:0;background:rgba(0,30,90,0.55);
+      display:flex;align-items:flex-end;justify-content:center;
+      z-index:1000;opacity:0;pointer-events:none;
+      transition:opacity .25s;
+      padding:0;
+    }
+    .overlay.open{opacity:1;pointer-events:all}
+    .modal{
+      background:var(--white);width:100%;max-width:420px;
+      border-radius:24px 24px 0 0;
+      padding:0 0 32px;
+      transform:translateY(100%);transition:transform .32s cubic-bezier(.22,.68,0,1.1);
+      max-height:88vh;overflow-y:auto;
+    }
+    .overlay.open .modal{transform:translateY(0)}
+
+    .modal-handle{
+      width:40px;height:4px;border-radius:2px;background:#dde4f0;
+      margin:12px auto 0;
+    }
+    .modal-header{
+      padding:20px 22px 16px;
+      border-bottom:1px solid #eef2fa;
+      display:flex;align-items:center;gap:14px;
+    }
+    .modal-icon{
+      width:48px;height:48px;border-radius:14px;
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .modal-icon svg{width:26px;height:26px}
+    .modal-title{font-size:18px;font-weight:800;color:var(--navy)}
+    .modal-subtitle{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+
+    .modal-body{padding:20px 22px 0}
+    .modal-desc{font-size:13px;color:var(--text);line-height:1.65;margin-bottom:18px}
+
+    .benefits-title{
+      font-size:9px;font-weight:700;letter-spacing:1.6px;
+      text-transform:uppercase;color:var(--muted);margin-bottom:10px;
+    }
+    .benefits-list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+    .benefit-item{
+      display:flex;align-items:flex-start;gap:10px;
+      background:var(--light);border-radius:11px;padding:10px 12px;
+    }
+    .benefit-check{
+      width:20px;height:20px;border-radius:50%;background:var(--green);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+    }
+    .benefit-check svg{width:11px;height:11px}
+    .benefit-text{font-size:12px;color:var(--text);font-weight:500;line-height:1.45}
+
+    .modal-cta{
+      display:flex;gap:9px;padding:0 22px;margin-top:20px;
+    }
+    .modal-close{
+      position:absolute;top:18px;right:18px;background:var(--light);border:none;
+      border-radius:50%;width:30px;height:30px;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      font-size:16px;color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand-row">
+      <div class="ml-logo">
+        <svg viewBox="0 0 120 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="24" font-family="Arial Black,sans-serif" font-size="22" font-weight="900" fill="white" letter-spacing="-0.5">Met</text>
+          <text x="46" y="24" font-family="Arial Black,sans-serif" font-size="22" font-weight="900" fill="#00aeef" letter-spacing="-0.5">Life</text>
+        </svg>
+      </div>
+      <span class="certified">Asesora Certificada</span>
+    </div>
+    <div class="profile-row">
+      <img class="avatar" src="data:image/jpeg;base64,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" alt="Grecia A. Hernández Reveles"/>
+      <div class="profile-info">
+        <div class="name">Grecia A. Hernández Reveles</div>
+        <div class="role">Asesora de Seguros de Vida<br>y Protección Patrimonial</div>
+      </div>
+    </div>
+    <div class="tagline-strip">
+      <div class="tagline-dot"></div>
+      <div class="tagline-text">Hazlo por ti, protégelos a ellos</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <div class="section-label">Contacto</div>
+    <div class="contact-grid">
+      <a class="contact-btn" href="tel:8721154607">
+        <div class="cb-icon ic-phone">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        </div>
+        <div><div class="cb-label">Teléfono</div><div class="cb-value">872 115 4607</div></div>
+      </a>
+      <a class="contact-btn" href="https://wa.me/5218721154607" target="_blank">
+        <div class="cb-icon ic-wa">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div><div class="cb-label">WhatsApp</div><div class="cb-value">872 115 4607</div></div>
+      </a>
+      <a class="contact-btn" href="mailto:asesoria.guardianes@gmail.com">
+        <div class="cb-icon ic-mail">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <div><div class="cb-label">Correo</div><div class="cb-value" style="font-size:11px">asesoria.guardianes@gmail.com</div></div>
+      </a>
+      <a class="contact-btn" href="https://www.facebook.com/share/18JEqQRoDG/" target="_blank">
+        <div class="cb-icon ic-fb">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </div>
+        <div><div class="cb-label">Facebook</div><div class="cb-value">Visitar perfil</div></div>
+      </a>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="section-label">Productos MetLife · Toca para más info</div>
+    <div class="products-grid">
+
+      <div class="prod-card" onclick="openModal('vida')">
+        <div class="prod-icon pi-vida">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div class="prod-name">Seguro de Vida</div>
+        <div class="prod-desc">Protección para ti y tu familia</div>
+        <div class="prod-tap">Ver más →</div>
+      </div>
+
+      <div class="prod-card" onclick="openModal('ahorro')">
+        <div class="prod-icon pi-ahorro">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <div class="prod-name">Ahorro</div>
+        <div class="prod-desc">Ahorra con respaldo de vida</div>
+        <div class="prod-tap">Ver más →</div>
+      </div>
+
+      <div class="prod-card" onclick="openModal('retiro')">
+        <div class="prod-icon pi-retiro">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <div class="prod-name">Plan de Retiro</div>
+        <div class="prod-desc">Disfruta tu futuro tranquilo</div>
+        <div class="prod-tap">Ver más →</div>
+      </div>
+
+      <div class="prod-card" onclick="openModal('educacion')">
+        <div class="prod-icon pi-edu">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+        </div>
+        <div class="prod-name">Educación</div>
+        <div class="prod-desc">El futuro de tus hijos asegurado</div>
+        <div class="prod-tap">Ver más →</div>
+      </div>
+
+      <div class="prod-card" onclick="openModal('accidentes')">
+        <div class="prod-icon pi-acc">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        </div>
+        <div class="prod-name">Accidentes</div>
+        <div class="prod-desc">Cobertura ante imprevistos</div>
+        <div class="prod-tap">Ver más →</div>
+      </div>
+
+      <div class="prod-card" onclick="openModal('patrimonial')">
+        <div class="prod-icon pi-pat">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </div>
+        <div class="prod-name">Protección Patrimonial</div>
+        <div class="prod-desc">Resguarda lo que construiste</div>
+        <div class="prod-tap">Ver más →</div>
+      </div>
+
+    </div>
+
+    <div class="cta-row">
+      <button class="btn btn-primary" onclick="window.location.href='tel:8721154607'">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        Llamar
+      </button>
+      <button class="btn btn-wa" onclick="window.open('https://wa.me/5218721154607','_blank')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand"><span>MetLife</span> · Asesora Certificada</div>
+    <button class="share-btn" onclick="if(navigator.share){navigator.share({title:'Grecia A. Hernández - MetLife',text:'Asesora de seguros de vida y protección patrimonial',url:window.location.href})}else{navigator.clipboard.writeText(window.location.href);alert('¡Enlace copiado!')}">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+      Compartir
+    </button>
+  </div>
+</div>
+
+<!-- ── MODAL ── -->
+<div class="overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <div class="modal-icon" id="modal-icon"></div>
+      <div>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-subtitle" id="modal-subtitle"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="benefits-title">Beneficios principales</div>
+      <div class="benefits-list" id="modal-benefits"></div>
+    </div>
+    <div class="modal-cta">
+      <button class="btn btn-wa" style="flex:1" onclick="window.open('https://wa.me/5218721154607?text=Hola Grecia, me interesa saber más sobre el '+encodeURIComponent(currentProduct),'_blank')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quiero más información
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const checkSVG = `<svg viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const products = {
+  vida: {
+    title: 'Seguro de Vida',
+    subtitle: 'Protección individual y familiar',
+    iconBg: '#003087',
+    iconSVG: `<svg viewBox="0 0 24 24" fill="white"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+    desc: 'Un seguro de vida es una protección económica que respalda a tus seres queridos si llegas a faltar. Con MetLife puedes elegir el plan que mejor se adapte a tu presupuesto y tus metas, desde protección básica hasta planes con ahorro incluido. MetLife es la aseguradora #1 de personas en México.',
+    benefits: [
+      'Suma asegurada para tus beneficiarios en caso de fallecimiento',
+      'Anticipo por enfermedad terminal (hasta 75% de la suma asegurada)',
+      'Cobertura por invalidez total y permanente — sin seguir pagando primas',
+      'Planes en pesos o dólares con incremento anual del 5%',
+      'Contratación desde los 18 hasta los 70 años',
+      'Consultas médicas a domicilio a costo preferencial',
+      'Asistencia funeraria incluida'
+    ]
+  },
+  ahorro: {
+    title: 'Seguro de Ahorro',
+    subtitle: 'Ahorra y protégete al mismo tiempo',
+    iconBg: '#0057b8',
+    iconSVG: `<svg viewBox="0 0 24 24" fill="white"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>`,
+    desc: 'Con los planes de ahorro MetLife puedes construir un fondo para tus metas más importantes — tu casa, un viaje, la educación de tus hijos o tu retiro — mientras tienes una cobertura de vida activa. A menor uso del seguro, mayor ahorro acumulado.',
+    benefits: [
+      'Ahorro a corto, mediano y largo plazo según tus metas',
+      'Protección de vida incluida en todo momento',
+      'Elige en pesos o dólares',
+      'Acceso a tu fondo en plazos definidos (5, 10, 15 o 20 años)',
+      'Descuentos y beneficios inmediatos al contratar',
+      'Rendimientos atractivos y garantizados',
+      'A menor siniestralidad, mayor acumulación de ahorro'
+    ]
+  },
+  retiro: {
+    title: 'Plan de Retiro',
+    subtitle: 'MetaLife Retiro — Horizonte MetLife',
+    iconBg: '#006fba',
+    iconSVG: `<svg viewBox="0 0 24 24" fill="white"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>`,
+    desc: 'Los planes de retiro MetLife te permiten ahorrar mientras estás protegido con un seguro de vida, para que cuando llegue tu momento de retiro lo disfrutes con total tranquilidad financiera. Tú decides cuándo y cómo recibir tu fondo acumulado.',
+    benefits: [
+      'Elige tu edad de retiro: 50, 55, 60 o 65 años',
+      'Recibe tu ahorro en un solo pago o en mensualidades de por vida',
+      'Protección de vida activa durante todo el plazo de ahorro',
+      'En caso de invalidez total, continúas protegido sin pagar primas',
+      'Anticipo por enfermedad terminal sobre la suma asegurada',
+      'Planes en pesos o dólares con protección creciente',
+      'Beneficios fiscales en tu declaración anual'
+    ]
+  },
+  educacion: {
+    title: 'Seguro Educativo',
+    subtitle: 'Aseguremos el Mañana',
+    iconBg: '#00aeef',
+    iconSVG: `<svg viewBox="0 0 24 24" fill="white"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>`,
+    desc: 'El plan educativo de MetLife "Aseguremos el Mañana" es un fondo de ahorro diseñado especialmente para garantizar los estudios y sueños de tus hijos, sin importar lo que pase. Tú ahorras hoy, ellos estudian mañana con toda la certeza.',
+    benefits: [
+      'Fondo disponible cuando tu hijo llegue a la edad universitaria',
+      'Si llegases a faltar, el plan continúa sin que nadie tenga que pagar',
+      'Protección de vida del contratante incluida',
+      'Ahorro flexible adaptado a tu presupuesto mensual',
+      'El dinero queda en fideicomiso a nombre de tus hijos',
+      'Cobertura por invalidez total y permanente del papá o mamá',
+      'Opción de recuperar parte del ahorro antes del vencimiento'
+    ]
+  },
+  accidentes: {
+    title: 'Seguro de Accidentes',
+    subtitle: 'Cobertura ante imprevistos y emergencias',
+    iconBg: '#78be20',
+    iconSVG: `<svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>`,
+    desc: 'La cobertura de accidentes de MetLife te protege económicamente ante situaciones inesperadas como accidentes, pérdidas orgánicas o muerte accidental. Puedes contratarla como cobertura adicional a tu seguro de vida principal para una protección más completa.',
+    benefits: [
+      'Indemnización por muerte accidental (suma asegurada completa)',
+      'Pago por pérdidas orgánicas (porcentaje según tabla de lesiones)',
+      'Doble indemnización por muerte accidental colectiva',
+      'Cobertura 24 horas al día, 365 días al año',
+      'Incluye accidentes dentro y fuera del trabajo',
+      'Se puede añadir a cualquier plan de vida MetLife',
+      'Trámite rápido de reclamación ante siniestro'
+    ]
+  },
+  patrimonial: {
+    title: 'Protección Patrimonial',
+    subtitle: 'Resguarda lo que has construido',
+    iconBg: '#005eb8',
+    iconSVG: `<svg viewBox="0 0 24 24" fill="white"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>`,
+    desc: 'La protección patrimonial es la estrategia más completa para resguardar los bienes y activos que has acumulado a lo largo de tu vida. Con los seguros de vida correctos, tu familia no solo queda protegida en lo económico, sino también tu patrimonio como negocio, propiedades e inversiones.',
+    benefits: [
+      'Protección del patrimonio familiar ante el fallecimiento del titular',
+      'Continuidad económica del negocio o empresa familiar',
+      'Cobertura ante invalidez que impida seguir generando ingresos',
+      'Suma asegurada que cubre deudas, hipotecas o créditos activos',
+      'Estrategia fiscal para optimizar la transferencia de patrimonio',
+      'Planes en dólares para proteger activos en moneda extranjera',
+      'Asesoría personalizada para diseñar la estrategia correcta'
+    ]
+  }
+};
+
+let currentProduct = '';
+
+function openModal(key) {
+  const p = products[key];
+  currentProduct = p.title;
+  document.getElementById('modal-icon').style.background = p.iconBg;
+  document.getElementById('modal-icon').innerHTML = p.iconSVG;
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-subtitle').textContent = p.subtitle;
+  document.getElementById('modal-desc').textContent = p.desc;
+  const bl = document.getElementById('modal-benefits');
+  bl.innerHTML = p.benefits.map(b => `
+    <div class="benefit-item">
+      <div class="benefit-check">${checkSVG}</div>
+      <div class="benefit-text">${b}</div>
+    </div>`).join('');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('overlay')) closeModal();
+}
+</script>
+</body>
+</html>
